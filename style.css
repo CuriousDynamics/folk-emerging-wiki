@@ -149,11 +149,17 @@ table.compare button.sort:hover, table.compare th[data-dir] button.sort { color:
 .dev-note { margin: 18px 0; padding: 4px 20px 8px; max-width: 46em; border-left: 6px solid var(--ochre); background: var(--panel); clip-path: var(--chip-b); }
 .dev-note h2 { margin-top: 10px; font-size: 21px; background: none; padding-bottom: 0; }
 .written { max-width: 46em; }
+a.anchor { margin-left: 0.15em; color: var(--muted); font: 600 0.8em/1 'Crimson Pro', Georgia, serif; text-decoration: none; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor, a.anchor:focus { opacity: 1; }
+a.anchor:hover { color: var(--link-hover); }
+@media (hover: none) { a.anchor { opacity: 0.55; } } /* no hover on phones: always there, faintly */
+a.anchor.copied::after { content: ' link copied'; margin-left: 0.3em; font-size: 0.8em; font-weight: normal; text-transform: none; letter-spacing: 0; color: var(--ochre); }
+code { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 0.86em; padding: 1px 5px; background: var(--panel-dark); overflow-wrap: anywhere; }
 .written figure { margin: 14px 0; }
 .written img { max-width: 100%; height: auto; clip-path: var(--chip-a); }
-.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
 .shots img { display: block; width: 100%; height: auto; clip-path: var(--chip-a); }
-.page-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; max-width: 46em; margin: 16px 0; }
+.page-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; max-width: 46em; margin: 16px 0; }
 .page-shots figure { margin: 0; }
 .page-shots img { display: block; width: 100%; height: auto; clip-path: var(--chip-a); }
 .page-shots figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
@@ -161,3 +167,19 @@ dl.options dt { margin-top: 14px; font-size: 18px; font-weight: 700; color: var(
 dl.options dd { margin: 0; }
 @media (max-width: 760px) { .home-facts { float: none; width: 100%; margin: 0 0 16px; } }
 @media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 32px; } .find { width: 100%; } }
+/* phones (2026-12-15): the header's name was wider than the screen, so every page scrolled sideways a little. The name is smaller,
+   'Official Wiki' moves under it when it doesn't fit, and nothing may widen the page (overflow-x: clip, unlike hidden, keeps the
+   sticky header working); wide tables and the tree keep scrolling inside their own boxes */
+@media (max-width: 600px) {
+  header .bar { padding: 6px 12px 4px; gap: 6px 12px; }
+  header .home { font-size: 21px; flex-wrap: wrap; row-gap: 0; white-space: normal; min-width: 0; }
+  header .home .mark { width: 30px; height: 30px; }
+  header .home span { white-space: nowrap; }
+  header .home .sub { font-size: 14px; }
+  nav.sections { padding: 0 4px 4px; }
+  nav.sections .menu { max-width: calc(100vw - 16px); }
+  main { padding: 12px 14px 40px; }
+  footer { padding: 18px 14px 30px; }
+}
+html, body { overflow-x: clip; }
+.tip { max-width: min(380px, calc(100vw - 16px)); }

@@ -84,6 +84,16 @@
     e.preventDefault(); input.focus();
   });
 
+  // heading links (a.anchor): a click goes there, as any link, and also copies the heading's full address
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.anchor') : null;
+    if (!a || !navigator.clipboard) { return; }
+    navigator.clipboard.writeText(location.href.split('#')[0] + a.getAttribute('href')).then(function () {
+      a.classList.add('copied');
+      setTimeout(function () { a.classList.remove('copied'); }, 1500);
+    }, function () {});
+  });
+
   // hover cards for links to entries and lists (tips.js); only with a mouse: on touch screens a tap opens the page
   if (!window.WIKI_TIPS || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) { return; }
   var tip = document.createElement('div'), timer = null, current = null;
